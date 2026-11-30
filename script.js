@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],R=d
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const set=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 
-
+/* ===== ACESSIBILIDADE: tema, fonte, contraste ===== */
 let S={};try{S=JSON.parse(get('eco'))||{}}catch(e){}
 function apply(){
   R.dataset.theme=S.t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
@@ -20,14 +20,14 @@ $('#reset').onclick=()=>{S={};apply()};
 $('#btnA11y').onclick=e=>{const p=$('#a11y'),abrir=p.hidden;p.hidden=!abrir;e.currentTarget.setAttribute('aria-expanded',abrir)};
 apply();
 
-
+/* ===== CARROSSEL ===== */
 let i=0;const sl=$$('.slide');
 function show(n){i=(n+sl.length)%sl.length;sl.forEach((s,j)=>s.classList.toggle('on',j==i));$('#cnt').textContent=(i+1)+' / '+sl.length}
 $('.prev').onclick=()=>show(i-1);
 $('.next').onclick=()=>show(i+1);
 $('#carrossel').onkeydown=e=>{if(e.key=='ArrowLeft')show(i-1);if(e.key=='ArrowRight')show(i+1)};
 
-
+/* ===== DICAS: abas + pesquisa + favoritos ===== */
 const T=[
 ['Água','Feche a torneira','Ao escovar os dentes ou ensaboar a louça, mantenha a torneira fechada.'],
 ['Água','Banhos mais curtos','Reduzir o tempo do banho poupa água e também a energia do chuveiro.'],
@@ -60,7 +60,7 @@ $$('#tabs button').forEach((b,n,a)=>{
 $('#q').oninput=()=>draw();
 draw();
 
-
+/* ===== LOGIN E CADASTRO (simulados, sem servidor) ===== */
 const dL=$('#login'),dC=$('#cadastro'),mail=/^\S+@\S+\.\S+$/;
 let U={};try{U=JSON.parse(get('ecoUsers'))||{}}catch(e){}
 function user(){const u=get('ecoU');$('#btnLogin').textContent=u?'Sair ('+u+')':'Entrar';$('#btnCad').hidden=!!u}
@@ -87,7 +87,7 @@ $('#fCad').onsubmit=e=>{
 };
 user();
 
-
+/* ===== CONTATO (validação simples) ===== */
 $('#fContato').onsubmit=e=>{
   e.preventDefault();
   const ok=$('#cn').value.trim()&&/^\S+@\S+\.\S+$/.test($('#ce').value)&&$('#cm').value.trim().length>=10;
