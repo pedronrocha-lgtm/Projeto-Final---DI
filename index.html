@@ -11,10 +11,11 @@
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <header>
   <strong class="logo">🌱 EcoVida</strong>
-  <nav aria-label="Principal"><a href="#dicas">Dicas</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>
+  <nav aria-label="Principal"><a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#quem">Quem somos?</a><a href="#dicas">Dicas</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>
   <div class="tools">
     <button id="btnA11y" aria-expanded="false" aria-controls="a11y">♿ Acessibilidade</button>
     <button id="btnLogin">Entrar</button>
+    <button id="btnCad" class="btn">Cadastrar</button>
   </div>
 </header>
 
@@ -27,30 +28,50 @@
 </section>
 
 <main id="main">
-  <section class="hero">
+  <section class="hero" id="inicio">
     <h1>Pequenas atitudes, grande impacto</h1>
-    <p>O EcoVida reúne dicas simples para economizar água e energia e reduzir o lixo no dia a dia. Pesquise, favorite e pratique uma por semana.</p>
+    <p class="lead">O EcoVida é uma plataforma digital de dicas simples para economizar água e energia e reduzir o lixo no dia a dia. Pesquise, favorite e pratique uma por semana.</p>
     <a class="btn" href="#dicas">Ver dicas</a>
+    <a class="btn alt" href="#quem">Quem somos?</a>
   </section>
 
   <section id="carrossel" class="car" aria-roledescription="carrossel" aria-label="Destaques">
     <div class="slides" aria-live="polite">
       <figure class="slide on">
-        <svg viewBox="0 0 800 260" role="img" aria-label="Sol sobre colinas verdes"><rect width="800" height="260" fill="var(--sec)" opacity=".18"/><circle cx="620" cy="80" r="45" fill="var(--acc)"/><path d="M0 260V170Q200 90 400 170T800 150V260Z" fill="var(--pri)"/></svg>
+        <img src="energia.jpg" alt="Pôr do sol alaranjado sobre montanhas ao fundo de um vale">
         <figcaption><h2>Energia limpa começa em casa</h2><p>Luz natural e lâmpadas de LED já reduzem a conta.</p></figcaption>
       </figure>
       <figure class="slide">
-        <svg viewBox="0 0 800 260" role="img" aria-label="Gota d'água sobre ondas"><rect width="800" height="260" fill="var(--sec)" opacity=".18"/><path d="M400 30Q470 120 400 170Q330 120 400 30Z" fill="var(--sec)"/><path d="M0 200Q100 170 200 200T400 200T600 200T800 200V260H0Z" fill="var(--pri)"/></svg>
+        <img src="agua.jpg" alt="Chuva forte caindo sobre um campo de grama verde sob nuvens escuras">
         <figcaption><h2>Cada gota conta</h2><p>Fechar a torneira e reaproveitar água poupa um recurso precioso.</p></figcaption>
       </figure>
       <figure class="slide">
-        <svg viewBox="0 0 800 260" role="img" aria-label="Folha grande no centro"><rect width="800" height="260" fill="var(--sec)" opacity=".18"/><path d="M400 40Q540 60 520 190Q380 210 400 40Z" fill="var(--pri)"/><path d="M400 40Q430 130 520 190" stroke="var(--bg)" stroke-width="6" fill="none"/></svg>
+        <img src="lixo.jpg" alt="Folhas verdes com nervuras claras vistas de cima">
         <figcaption><h2>Menos lixo, mais vida</h2><p>Separar o lixo e fazer compostagem devolve valor ao que sobra.</p></figcaption>
       </figure>
     </div>
     <button class="nav prev" aria-label="Slide anterior">‹</button>
     <button class="nav next" aria-label="Próximo slide">›</button>
     <p class="cnt" id="cnt">1 / 3</p>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre o projeto</h2>
+    <div class="grid">
+      <article class="card"><span class="tag">O que é</span><h3>Um guia de bolso</h3><p>O EcoVida reúne dicas curtas e práticas de sustentabilidade, organizadas em três temas: água, energia e lixo.</p></article>
+      <article class="card"><span class="tag">Para quem</span><h3>Para todo mundo</h3><p>Feito para quem quer ajudar o meio ambiente e ainda não sabe por onde começar, sem termos técnicos nem complicação.</p></article>
+      <article class="card"><span class="tag">Como ajuda</span><h3>Um passo por vez</h3><p>Em vez de mudar tudo de uma vez, o site propõe praticar uma dica por semana e transformar pequenas atitudes em hábito.</p></article>
+    </div>
+  </section>
+
+  <section id="quem">
+    <h2>Quem somos?</h2>
+    <p class="lead">O EcoVida é um <strong>projeto ecológico digital</strong>. Acreditamos que informação simples e acessível é o primeiro passo para cuidar do planeta, e que a tecnologia pode transformar boas intenções em hábitos.</p>
+    <div class="grid">
+      <article class="card"><span class="tag">Ecológico</span><h3>Foco no meio ambiente</h3><p>Nosso propósito é incentivar o uso consciente de água e energia e a redução do lixo.</p></article>
+      <article class="card"><span class="tag">Digital</span><h3>Tudo online</h3><p>Sem papel e sem instalação: o conteúdo funciona direto no navegador, em qualquer tela.</p></article>
+      <article class="card"><span class="tag">Acessível</span><h3>Para todas as pessoas</h3><p>Temas claro, escuro e alto contraste, fonte ajustável e navegação completa por teclado.</p></article>
+    </div>
   </section>
 
   <section id="dicas">
@@ -93,11 +114,27 @@
 <dialog id="login" aria-labelledby="lt">
   <form id="fLogin" novalidate>
     <h2 id="lt">Entrar</h2>
+    <p class="sub">Acesse sua conta EcoVida.</p>
     <label for="le">E-mail</label><input id="le" type="email" autocomplete="username">
     <label for="ls">Senha (mín. 6 caracteres)</label><input id="ls" type="password" autocomplete="current-password">
     <p id="lerr" role="alert"></p>
     <button class="btn" type="submit">Entrar</button>
-    <button type="button" id="fechar">Cancelar</button>
+    <button type="button" class="fechar">Cancelar</button>
+    <p class="troca">Não tem uma conta? <button type="button" class="link" data-vai="cadastro">Cadastre-se</button></p>
+  </form>
+</dialog>
+<dialog id="cadastro" aria-labelledby="ct">
+  <form id="fCad" novalidate>
+    <h2 id="ct">Criar conta</h2>
+    <p class="sub">Leva menos de um minuto.</p>
+    <label for="cdn">Nome</label><input id="cdn" autocomplete="name">
+    <label for="cde">E-mail</label><input id="cde" type="email" autocomplete="email">
+    <label for="cds">Senha (mín. 6 caracteres)</label><input id="cds" type="password" autocomplete="new-password">
+    <label for="cdr">Confirmar senha</label><input id="cdr" type="password" autocomplete="new-password">
+    <p id="cderr" role="alert"></p>
+    <button class="btn" type="submit">Cadastrar</button>
+    <button type="button" class="fechar">Cancelar</button>
+    <p class="troca">Já tem uma conta? <button type="button" class="link" data-vai="login">Entrar</button></p>
   </form>
 </dialog>
 <script src="script.js"></script>
