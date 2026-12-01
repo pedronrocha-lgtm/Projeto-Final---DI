@@ -1,4 +1,4 @@
-/* PALETA — para trocar as cores do site, mude só estas linhas */
+
 :root{--bg:#F6FAF4;--fg:#1A2B20;--card:#FFFFFF;--pri:#1F6B3A;--prf:#FFFFFF;--sec:#0E5A6B;--acc:#9A4A07;--mut:#4A5D50;--bd:#C3D3C8}
 [data-theme=dark]{--bg:#0F1A13;--fg:#E8F1EA;--card:#17261D;--pri:#6FD08C;--prf:#0F1A13;--sec:#6CC5D6;--acc:#F0A25A;--mut:#A9BEB0;--bd:#2C4034}
 [data-contrast=high]{--bg:#000;--fg:#FFF;--card:#000;--pri:#FFE600;--prf:#000;--sec:#7FE8FF;--acc:#FFB347;--mut:#FFF;--bd:#FFF}
@@ -50,7 +50,6 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 footer{margin-top:3rem;padding:1.5rem 1.2rem;text-align:center;background:var(--card);border-top:2px solid var(--bd)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-/* ===== NOVO: textos, modais grandes e efeito de hover ===== */
 html{scroll-padding-top:5rem}
 [hidden]{display:none!important}
 nav{flex-wrap:wrap}
